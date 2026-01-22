@@ -1,0 +1,23 @@
+﻿<div class="app-container">
+  <app-navbar (navigateEvent)="onNavigate($event)"></app-navbar>
+  
+  <main class="main-content">
+    <app-product-list 
+      *ngIf="currentPage === 'home'">
+    </app-product-list>
+    
+    <app-product-detail 
+      *ngIf="currentPage === 'product-detail' && selectedProduct"
+      [product]="selectedProduct"
+      (goBack)="onGoBackFromDetail()">
+    </app-product-detail>
+    
+    <app-cart *ngIf="currentPage === 'cart'"></app-cart>
+    
+    <app-orders *ngIf="currentPage === 'orders'"></app-orders>
+    
+    <app-checkout *ngIf="currentPage === 'checkout'"></app-checkout>
+    
+    <app-admin-dashboard *ngIf="currentPage === 'admin'"></app-admin-dashboard>
+  </main>
+</div>
