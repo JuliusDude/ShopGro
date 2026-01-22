@@ -2,12 +2,14 @@
   padding: 20px;
   max-width: 1000px;
   margin: 0 auto;
+  background-color: var(--background);
+  min-height: calc(100vh - 60px);
 }
 
 .empty-orders {
   text-align: center;
   padding: 60px 20px;
-  color: #666;
+  color: var(--text-light);
   font-size: 1.2em;
 }
 
@@ -19,10 +21,10 @@
 
 .order-card {
   background: white;
-  border: 1px solid #ddd;
+  border: 1px solid var(--border);
   border-radius: 8px;
   padding: 20px;
-  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
 }
 
 .order-header {
@@ -31,16 +33,16 @@
   align-items: flex-start;
   margin-bottom: 20px;
   padding-bottom: 15px;
-  border-bottom: 2px solid #f0f0f0;
+  border-bottom: 2px solid var(--border);
 }
 
 .order-header h3 {
   margin: 0 0 5px 0;
-  color: #333;
+  color: var(--text);
 }
 
 .order-date {
-  color: #666;
+  color: var(--text-light);
   font-size: 0.9em;
   margin: 0;
 }
@@ -53,18 +55,18 @@
 }
 
 .status-pending {
-  background-color: #fff3cd;
-  color: #856404;
+  background-color: #fef3c7;
+  color: #92400e;
 }
 
 .status-shipped {
-  background-color: #cce5ff;
-  color: #004085;
+  background-color: #dbeafe;
+  color: #1e40af;
 }
 
 .status-delivered {
-  background-color: #d4edda;
-  color: #155724;
+  background-color: #d1fae5;
+  color: #065f46;
 }
 
 .order-items {
@@ -73,14 +75,15 @@
 
 .order-items h4 {
   margin: 0 0 15px 0;
-  color: #555;
+  color: var(--text);
+  font-weight: 600;
 }
 
 .order-item {
   display: flex;
   align-items: center;
   padding: 10px;
-  background: #f9f9f9;
+  background: var(--background);
   border-radius: 6px;
   margin-bottom: 10px;
   gap: 15px;
@@ -102,16 +105,17 @@
 
 .item-name {
   font-weight: 500;
+  color: var(--text);
 }
 
 .item-quantity {
-  color: #666;
+  color: var(--text-light);
   font-size: 0.9em;
 }
 
 .item-price {
   font-weight: bold;
-  color: #333;
+  color: var(--primary);
 }
 
 .order-footer {
@@ -119,22 +123,24 @@
   justify-content: space-between;
   align-items: flex-end;
   padding-top: 15px;
-  border-top: 2px solid #f0f0f0;
+  border-top: 2px solid var(--border);
 }
 
 .shipping-address strong {
   display: block;
   margin-bottom: 5px;
-  color: #555;
+  color: var(--text);
+  font-weight: 600;
 }
 
 .shipping-address p {
   margin: 0;
-  color: #666;
+  color: var(--text-light);
 }
 
 .order-total {
   text-align: right;
   font-size: 1.2em;
-  color: #28a745;
+  color: var(--success);
+  font-weight: 600;
 }

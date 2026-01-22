@@ -14,11 +14,11 @@ export class GroceryService {
   ];
 
   private products: Product[] = [
-    { id: 1, name: 'Apple', description: 'Red Delicious Apple', price: 1.5, categoryId: 1, imageUrl: 'https://placehold.co/100', stock: 50 },
-    { id: 2, name: 'Banana', description: 'Fresh Bananas', price: 0.8, categoryId: 1, imageUrl: 'https://placehold.co/100', stock: 100 },
-    { id: 3, name: 'Carrot', description: 'Organic Carrots', price: 2.0, categoryId: 2, imageUrl: 'https://placehold.co/100', stock: 80 },
-    { id: 4, name: 'Milk', description: 'Whole Milk 1L', price: 3.5, categoryId: 3, imageUrl: 'https://placehold.co/100', stock: 20 },
-    { id: 5, name: 'Bread', description: 'Whole Wheat Bread', price: 4.0, categoryId: 4, imageUrl: 'https://placehold.co/100', stock: 30 }
+    { id: 1, name: 'Apple', description: 'Red Delicious Apple', price: 1.5, categoryId: 1, imageUrl: 'https://images.unsplash.com/photo-1568702846914-96b305d2aaeb?w=300&h=300&fit=crop', stock: 50 },
+    { id: 2, name: 'Banana', description: 'Fresh Bananas', price: 0.8, categoryId: 1, imageUrl: 'https://images.unsplash.com/photo-1571771894821-ce9b6c11b08e?w=300&h=300&fit=crop', stock: 100 },
+    { id: 3, name: 'Carrot', description: 'Organic Carrots', price: 2.0, categoryId: 2, imageUrl: 'https://images.unsplash.com/photo-1598170845058-32b9d6a5da37?w=300&h=300&fit=crop', stock: 80 },
+    { id: 4, name: 'Milk', description: 'Whole Milk 1L', price: 3.5, categoryId: 3, imageUrl: 'https://images.unsplash.com/photo-1563636619-e9143da7973b?w=300&h=300&fit=crop', stock: 20 },
+    { id: 5, name: 'Bread', description: 'Whole Wheat Bread', price: 4.0, categoryId: 4, imageUrl: 'https://images.unsplash.com/photo-1509440159596-0249088772ff?w=300&h=300&fit=crop', stock: 30 }
   ];
 
   private cartItems = new BehaviorSubject<CartItem[]>([]);

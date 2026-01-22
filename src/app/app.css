@@ -1,14 +1,15 @@
-*{
-    margin : 0px;
+* {
+  margin: 0px;
 }
+
 .app-container {
   min-height: 100vh;
   display: flex;
   flex-direction: column;
+  background-color: var(--background);
 }
 
 .main-content {
   flex: 1;
-  padding: 20px;
-  background-color: #f8f9fa;
+  background-color: var(--background);
 }

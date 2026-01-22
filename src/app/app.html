@@ -12,7 +12,7 @@
       (goBack)="onGoBackFromDetail()">
     </app-product-detail>
     
-    <app-cart *ngIf="currentPage === 'cart'"></app-cart>
+    <app-cart *ngIf="currentPage === 'cart'" (navigateEvent)="onNavigate($event)"></app-cart>
     
     <app-orders *ngIf="currentPage === 'orders'"></app-orders>
     

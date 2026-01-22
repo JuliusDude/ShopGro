@@ -47,21 +47,28 @@ import { Order, CartItem } from '../../models/models';
     </div>
   `,
   styles: [`
-    .checkout-container { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; padding: 20px; max-width: 1000px; margin: 0 auto; }
-    .order-summary { background: #f9f9f9; padding: 20px; border-radius: 8px; height: fit-content; }
+    .checkout-container { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; padding: 20px; max-width: 1000px; margin: 0 auto; background-color: var(--background); min-height: calc(100vh - 60px); }
+    .order-summary { background: white; padding: 20px; border-radius: 8px; height: fit-content; box-shadow: 0 1px 3px rgba(0,0,0,0.1); }
+    .order-summary h3 { color: var(--text); margin-bottom: 15px; }
+    .order-summary div { padding: 8px 0; color: var(--text); }
+    .order-summary strong { color: var(--primary); font-size: 1.2rem; }
+    .checkout-form { background: white; padding: 20px; border-radius: 8px; box-shadow: 0 1px 3px rgba(0,0,0,0.1); }
+    .checkout-form h3 { color: var(--text); margin-bottom: 20px; }
     .form-group { margin-bottom: 20px; }
-    label { display: block; margin-bottom: 5px; font-weight: bold; }
-    input, textarea { width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 4px; }
-    .error { color: red; font-size: 0.9em; margin-top: 5px; }
-    button { width: 100%; padding: 15px; background: #007bff; color: white; border: none; border-radius: 4px; font-size: 1.1em; cursor: pointer; }
-    button:disabled { background: #ccc; }
+    label { display: block; margin-bottom: 5px; font-weight: 600; color: var(--text); }
+    input, textarea { width: 100%; padding: 10px; border: 1px solid var(--border); border-radius: 6px; transition: border-color 0.2s; }
+    input:focus, textarea:focus { outline: none; border-color: var(--primary); }
+    .error { color: var(--danger); font-size: 0.9em; margin-top: 5px; }
+    button { width: 100%; padding: 15px; background: var(--primary); color: white; border: none; border-radius: 6px; font-size: 1.1em; cursor: pointer; font-weight: 600; transition: background-color 0.2s; }
+    button:hover { background: var(--primary-hover); }
+    button:disabled { background: var(--border); color: var(--text-light); cursor: not-allowed; }
   `]
 })
 export class CheckoutComponent implements OnInit {
   cartItems: CartItem[] = [];
   totalAmount: number = 0;
 
-  constructor(private groceryService: GroceryService) {}
+  constructor(private groceryService: GroceryService) { }
 
   ngOnInit(): void {
     this.groceryService.cart$.subscribe(items => {
