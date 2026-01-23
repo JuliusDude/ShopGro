@@ -1,11 +1,1 @@
-import { Component } from '@angular/core';
-
-@Component({
-  selector: 'app-product-detail',
-  imports: [],
-  templateUrl: './product-detail.html',
-  styleUrl: './product-detail.css',
-})
-export class ProductDetail {
-
-}
+export { ProductDetailComponent as ProductDetail } from './product-detail.component';

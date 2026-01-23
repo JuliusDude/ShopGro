@@ -1,1 +1,36 @@
-<p>checkout works!</p>
+<div class="checkout-container">
+    <h2>Checkout</h2>
+
+    <div class="order-summary">
+        <h3>Order Summary</h3>
+        <div *ngFor="let item of cartItems">
+            {{ item.product.name }} x {{ item.quantity }} - {{ item.product.price * item.quantity | currency }}
+        </div>
+        <hr>
+        <strong>Total: {{ totalAmount | currency }}</strong>
+    </div>
+
+    <form #checkoutForm="ngForm" (ngSubmit)="onSubmit(checkoutForm)" class="checkout-form">
+        <h3>Shipping Details</h3>
+
+        <div class="form-group">
+            <label for="name">Full Name</label>
+            <input type="text" id="name" name="name" required ngModel #name="ngModel">
+            <div *ngIf="name.invalid && name.touched" class="error">Name is required</div>
+        </div>
+
+        <div class="form-group">
+            <label for="address">Address</label>
+            <textarea id="address" name="address" required ngModel #address="ngModel" rows="3"></textarea>
+            <div *ngIf="address.invalid && address.touched" class="error">Address is required</div>
+        </div>
+
+        <div class="form-group">
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" required email ngModel #email="ngModel">
+            <div *ngIf="email.invalid && email.touched" class="error">Valid email is required</div>
+        </div>
+
+        <button type="submit" [disabled]="checkoutForm.invalid || cartItems.length === 0">Place Order</button>
+    </form>
+</div>
